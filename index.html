@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Цаг агаар — Cute</title>
+
+  <!-- Cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg1:#fef6ff; --bg2:#c6e6ff; --bg3:#ffd6e7;
+      --card: rgba(255,255,255,.7);
+      --text:#2b2b2b; --muted:#6b7280;
+      --primary:#7c3aed; --primary-2:#22c55e;
+      --ring: rgba(124,58,237,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text); display:flex; align-items:center; justify-content:center; padding:18px;
+      background: radial-gradient(1200px 600px at 0% 0%, var(--bg1), transparent 70%),
+                  radial-gradient(900px 500px at 100% 0%, var(--bg2), transparent 60%),
+                  radial-gradient(1000px 600px at 50% 100%, var(--bg3), transparent 70%),
+                  linear-gradient(135deg,#e0f2ff,#fde7ff);
+      animation: floatBg 12s ease-in-out infinite alternate;
+    }
+    @keyframes floatBg{
+      from{background-position: 0 0, 0 0, 0 0, 0 0}
+      to  {background-position: 20px -20px, -30px 10px, 0 -25px, 0 0}
+    }
+
+    .wrap{width:min(620px,100%); text-align:center}
+    .brand{
+      display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:12px;
+      background: conic-gradient(from 210deg at 50% 50%, #facc15, #fb7185, #60a5fa, #34d399, #facc15);
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      position:relative; isolation:isolate;
+    }
+    .logo::after{
+      content:"☀️"; position:absolute; inset:0; display:grid; place-items:center; font-size:24px;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.15));
+    }
+    h1{margin:0;font-size:26px; font-weight:700; letter-spacing:.2px}
+    p.lead{margin:6px 0 18px; color:var(--muted); font-size:14px}
+
+    .card{
+      backdrop-filter: blur(10px);
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.6);
+      box-shadow: 0 20px 50px rgba(15,23,42,.12);
+      border-radius:20px; padding:18px; margin-inline:auto;
+    }
+
+    .controls{display:flex; gap:10px; margin:6px auto 14px; width:100%}
+    input[type="text"]{
+      flex:1; border:1.5px solid transparent; outline:none; padding:12px 14px; border-radius:14px;
+      background:#fff; font-size:16px; color:#111827;
+      box-shadow:0 6px 18px rgba(17,24,39,.07);
+    }
+    input[type="text"]:focus{border-color:var(--ring); box-shadow:0 0 0 6px rgba(124,58,237,.08)}
+    .btn{
+      border:none; cursor:pointer; padding:12px 16px; border-radius:14px; font-weight:600;
+      box-shadow:0 8px 18px rgba(124,58,237,.25); transition: transform .08s ease, filter .15s;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn-primary{background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#fff}
+    .btn-geo{background:linear-gradient(135deg,#34d399,#22c55e); color:#fff; min-width:44px}
+
+    .grid{
+      display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin-top:10px;
+    }
+    .tile{
+      background:#fff; border-radius:16px; padding:14px;
+      box-shadow:0 8px 18px rgba(17,24,39,.06); text-align:left;
+    }
+    .tile h4{margin:0 0 6px; font-size:13px; color:#6b7280; font-weight:600; letter-spacing:.3px}
+    .tile p{margin:0; font-size:18px; font-weight:600}
+    .hero{
+      display:flex; align-items:center; justify-content:center; gap:12px; padding:6px 0 12px;
+    }
+    .hero img{width:90px;height:90px}
+    .temp{font-size:44px; font-weight:800}
+    .desc{font-size:16px; color:#555}
+
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 10px; border-radius:999px; background:#fff; color:#ef4444;
+      border:1px solid #fde2e2; font-weight:600; font-size:13px; margin-top:8px;
+      box-shadow:0 5px 14px rgba(239,68,68,.15)
+    }
+
+    .skeleton{
+      display:inline-block; height:1em; width:6em; border-radius:6px;
+      background: linear-gradient(90deg,#eee,#f6f6f6,#eee);
+      background-size:200% 100%; animation: shimmer 1.2s linear infinite;
+    }
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    @media (max-width:540px){
+      .grid{grid-template-columns:1fr}
+      .controls{flex-direction:column}
+      .btn{width:100%}
+    }
+    footer{margin-top:14px; color:var(--muted); font-size:12px}
+    a.mini{color:#7c3aed; text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>Weather in your city</h1>
+        <p class="lead">Хотын нэр эсвэл GPS ашиглаад одоогийн цаг агаарыг үзээрэй.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <input id="city" type="text" placeholder="Жишээ: Ulaanbaatar" />
+        <button id="searchBtn" class="btn btn-primary">Харах</button>
+        <button id="geoBtn" class="btn btn-geo" title="Use my location">📍</button>
+      </div>
+
+      <div id="content">
+        <div class="hero">
+          <img id="icon" alt="icon" />
+          <div>
+            <div id="location" style="font-size:18px;font-weight:700">—</div>
+            <div class="desc" id="desc"><span class="skeleton" style="width:9em"></span></div>
+            <div class="temp" id="temp"><span class="skeleton" style="width:3.4em;height:1.1em"></span></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile">
+            <h4>Чийгшил</h4>
+            <p id="humidity"><span class="skeleton"></span></p>
+          </div>
+          <div class="tile">
+            <h4>Салхи</h4>
+            <p id="wind"><span class="skeleton"></span></p>
+          </div>
+          <div class="tile">
+            <h4>Даралт</h4>
+            <p id="pressure"><span class="skeleton"></span></p>
+          </div>
+          <div class="tile">
+            <h4>Нар</h4>
+            <p id="sun"><span class="skeleton" style="width:8em"></span></p>
+          </div>
+        </div>
+
+        <div id="error" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <footer>Powered by OpenWeather • <a class="mini" href="https://openweathermap.org" target="_blank" rel="noreferrer">Docs</a></footer>
+  </div>
+
+  <script>
+    const apiKey = "298b95adcad4e9a5551a6bdc3d62cc7e";
+    const $ = id => document.getElementById(id);
+    const els = {
+      city: $("city"), searchBtn: $("searchBtn"), geoBtn: $("geoBtn"),
+      icon: $("icon"), location: $("location"), desc: $("desc"), temp: $("temp"),
+      humidity: $("humidity"), wind: $("wind"), pressure: $("pressure"), sun: $("sun"),
+      error: $("error")
+    };
+
+    function setLoading(isLoading){
+      const skeletons = document.querySelectorAll(".skeleton");
+      skeletons.forEach(s => s.style.display = isLoading ? "inline-block" : "none");
+      els.searchBtn.disabled = els.geoBtn.disabled = isLoading;
+      els.error.textContent = isLoading ? "" : els.error.textContent;
+    }
+
+    function toClock(ts, tzShift){
+      const date = new Date((ts + tzShift) * 1000);
+      return date.toUTCString().slice(17,22); // HH:MM
+    }
+
+    function render(data){
+      // hide skeletons
+      setLoading(false);
+
+      const name = `${data.name || "—"}, ${data.sys?.country || ""}`;
+      const d = data.weather?.[0]?.description ?? "";
+      const t = Math.round(data.main?.temp);
+      const feels = Math.round(data.main?.feels_like);
+      const iconId = data.weather?.[0]?.icon;
+
+      els.location.textContent = name;
+      els.desc.textContent = d ? `Тайлбар: ${d}` : "—";
+      els.temp.textContent = isFinite(t) ? `${t}°C` : "—";
+      if(isFinite(feels)) els.temp.innerHTML += ` <span style="font-size:14px;color:#6b7280">(мэдрэгдэх: ${feels}°C)</span>`;
+
+      els.humidity.textContent = (data.main?.humidity ?? "—") + (isFinite(data.main?.humidity) ? "%" : "");
+      const wind = data.wind?.speed, deg = data.wind?.deg;
+      els.wind.textContent = (isFinite(wind) ? wind + " м/с" : "—") + (isFinite(deg) ? `, ${deg}°` : "");
+
+      els.pressure.textContent = isFinite(data.main?.pressure) ? data.main.pressure + " hPa" : "—";
+
+      const tz = data.timezone ?? 0;
+      const sunrise = data.sys?.sunrise, sunset = data.sys?.sunset;
+      els.sun.textContent = (sunrise && sunset) ? `🌅 ${toClock(sunrise, tz)}  •  🌇 ${toClock(sunset, tz)}` : "—";
+
+      els.icon.src = iconId ? `https://openweathermap.org/img/wn/${iconId}@2x.png` : "";
+      els.icon.alt = data.weather?.[0]?.main || "Weather";
+    }
+
+    function showError(msg){
+      setLoading(false);
+      els.error.innerHTML = `<span class="chip">⚠️ ${msg}</span>`;
+      // reset visible values
+      els.icon.src = "";
+      els.location.textContent = "—";
+      els.desc.textContent = "";
+      els.temp.textContent = "—";
+      els.humidity.textContent = "—";
+      els.wind.textContent = "—";
+      els.pressure.textContent = "—";
+      els.sun.textContent = "—";
+    }
+
+    async function fetchAndRender(url){
+      try{
+        setLoading(true);
+        const res = await fetch(url);
+        const data = await res.json();
+        if(!res.ok || (data.cod && Number(data.cod)!==200)){
+          throw new Error(data?.message || "Мэдээлэл авахад алдаа гарлаа");
+        }
+        render(data);
+      }catch(e){
+        showError(e.message.includes("Failed to fetch")
+          ? "Сүлжээний асуудал эсвэл хөтөч блоклов."
+          : e.message);
+      }
+    }
+
+    async function byCity(city){
+      if(!city?.trim()) return showError("Хотын нэр оруулна уу.");
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=mn`;
+      await fetchAndRender(url);
+    }
+    async function byGeo(lat,lon){
+      const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=mn`;
+      await fetchAndRender(url);
+    }
+
+    // Events
+    els.searchBtn.addEventListener("click", ()=>byCity(els.city.value));
+    els.city.addEventListener("keydown", e=>{ if(e.key==="Enter") byCity(els.city.value) });
+    els.geoBtn.addEventListener("click", ()=>{
+      if(!navigator.geolocation) return showError("Таны төхөөрөмж GPS дэмжихгүй байна.");
+      navigator.geolocation.getCurrentPosition(
+        pos=>byGeo(pos.coords.latitude, pos.coords.longitude),
+        ()=>showError("GPS зөвшөөрөл өгөөгүй эсвэл байршил тодорхойлогдсонгүй.")
+      );
+    });
+
+    // Preload
+    byCity("Ulaanbaatar");
+  </script>
+</body>
+</html>
